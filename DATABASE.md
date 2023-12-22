@@ -49,7 +49,7 @@ mysql -u username -p"password" tutorialsDB < testDB.sql;
 
 -- If you want to keep your database name same as the old one then you will have to drop old database and then re-create it before importing old data into this database, but make sure you don't have any data in this database which you do not want to loose.
 
--- ### Backup MS SQL Database
+### Backup MS SQL Database
 -- If you are working with MS SQL Server then to create a backup for an existing database, SQL provides us with a simple SQL BACKUP DATABASE command.
 
 -- Syntax
@@ -60,4 +60,40 @@ GO
 -- Following is an example to create a backup file for the database testDB on D drive
 BACKUP DATABASE testDB
 TO DISK = 'D:\testDB.bak'
+GO
+
+### Backup with SQL DIFFERENTIAL Statement
+The SQL Backup with a DIFFERENTIAL Statement is used to create a differential backup of the database. The differential backup contains only the changes made to the database since the last full backup. This type of backup is usually smaller in size compared to a full backup. Thus, it reduces the time to perform the backup.
+
+Syntax
+Following is the syntax for the backup database using DIFFERENTIAL Statement −
+BACKUP DATABASE database_name
+TO DISK = 'filepath'
+WITH DIFFERENTIAL
+GO
+
+Example
+Let us look at an example using the DIFFERENTIAL Statement below −
+SQL> BACKUP DATABASE testDB
+TO DISK = 'D:\testDB.bak'
+WITH DIFFERENTIAL
+GO
+
+
+### Restore MS SQL Database
+If you have a proper backup of an MS SQL database then youc an easily restore it when needed.
+
+Syntax
+Following is the syntax of the RESTORE DATABASE command in SQL −
+RESTORE DATABASE database_name
+FROM DISK = 'filepath'
+[WITH REPLACE]
+GO
+Here WITH REPLACE option can be given if you want to overwrite the existing database.
+
+Example
+Following is an example to restore a database from a backup file testDB.bak available on D drive.
+SQL> RESTORE DATABASE testDB
+FROM DISK = 'D:\testDB.bak'
+WITH REPLACE
 GO
