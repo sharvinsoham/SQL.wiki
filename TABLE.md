@@ -80,10 +80,12 @@ sysobjects
 
 
 **The INFORMATION_SCHEMA.TABLES View**
-Following is the syntax to list down all the tables in SQL using the INFORMATION_SCHEMA.TABLES view −
+Following is the syntax to list down all the tables in SQL using the INFORMATION_SCHEMA.TABLES view
+
 SELECT table_name, table_type FROM INFORMATION_SCHEMA.TABLES;
 
 
 **The SYSOBJECTS View**
 You can use SYSOBJECTS view to retrieve the information of all the objects created in SQL Server database, including stored procedures, views, system tables and user-defined tables. Following is the basic syntax of using sysobjects view −
+
 SELECT name, id, xtype FROM sysobjects WHERE xtype = 'U'
