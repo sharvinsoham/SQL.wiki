@@ -67,3 +67,21 @@ It’s important to note that, just because a table of that name already exists 
 
 IF EXISTS We can create a Table from an Existing Table:
 Instead of creating a new table every time, one can also copy an existing table and its contents including its structure, into a new table. This can be done using a combination of the CREATE TABLE statement and the SELECT statement. Since its structure is copied, the new table will have the same column definitions as the original table. Furthermore, the new table would be populated using the existing values from the old table.
+
+
+### SQL Server - Listing Tables
+SQL Server does not provide SHOW TABLE command in an SQL Server. Instead, we can use the "SELECT" statement to retrieve information about tables in a database. We have three different commands to use with the SELECT statement to list all the tables in a database −
+SELECT * FROM SYS.TABLES;
+sys.tables
+information_schema.tables
+sysobjects
+
+
+**The INFORMATION_SCHEMA.TABLES View**
+Following is the syntax to list down all the tables in SQL using the INFORMATION_SCHEMA.TABLES view −
+SELECT table_name, table_type FROM INFORMATION_SCHEMA.TABLES;
+
+
+**The SYSOBJECTS View**
+You can use SYSOBJECTS view to retrieve the information of all the objects created in SQL Server database, including stored procedures, views, system tables and user-defined tables. Following is the basic syntax of using sysobjects view −
+SELECT name, id, xtype FROM sysobjects WHERE xtype = 'U'
