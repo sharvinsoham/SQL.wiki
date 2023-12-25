@@ -64,3 +64,6 @@ If the table already exists, but we don’t check for the existence of the table
 Msg 2714, Level 16, State 6, Line 1
 There is already an object named 't1' in the database.
 It’s important to note that, just because a table of that name already exists in the database, it doesn’t meant that it has the correct definition. The above methods simply check for the table by name and schema.
+
+IF EXISTS We can create a Table from an Existing Table:
+Instead of creating a new table every time, one can also copy an existing table and its contents including its structure, into a new table. This can be done using a combination of the CREATE TABLE statement and the SELECT statement. Since its structure is copied, the new table will have the same column definitions as the original table. Furthermore, the new table would be populated using the existing values from the old table.
